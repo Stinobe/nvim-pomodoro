@@ -38,12 +38,10 @@ local function next_phase()
     state.remaining = preset.work * 60
     notify.send("Break over, back to work!")
   elseif state.phase == "long_break" then
-    state.phase = "idle"
     state.round = 0
-    state.remaining = 0
-    notify.send("Pomodoro session complete! 🍅")
-    M.stop()
-    return
+    state.phase = "work"
+    state.remaining = preset.work * 60
+    notify.send("Long break over, starting a new cycle! 🍅")
   end
 
   -- Emit autocmd so UIs can react

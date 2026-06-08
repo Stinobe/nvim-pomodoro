@@ -41,7 +41,7 @@ local function next_phase()
     state.round = 0
     state.phase = "work"
     state.remaining = preset.work * 60
-    notify.send("Long break over, starting a new cycle! 🍅")
+    notify.send(string.format("Long break over, starting a new cycle! %s", config.options.icon or "󰔛"))
   end
 
   -- Emit autocmd so UIs can react
